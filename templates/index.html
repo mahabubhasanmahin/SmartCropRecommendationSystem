@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Smart Crop Recommendation System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <main class="container">
+        <section class="card">
+            <h1>Smart Crop Recommendation System</h1>
+            <p class="subtitle">Enter soil and weather details to get the best crop recommendation.</p>
+
+            {% if prediction %}
+                <div class="result success">
+                    Recommended Crop: <strong>{{ prediction }}</strong>
+                </div>
+            {% endif %}
+
+            {% if error %}
+                <div class="result error">
+                    Error: {{ error }}
+                </div>
+            {% endif %}
+
+            <form method="POST">
+                <div class="grid">
+                    <div>
+                        <label>Nitrogen (N)</label>
+                        <input type="number" step="any" name="nitrogen" required>
+                    </div>
+
+                    <div>
+                        <label>Phosphorus (P)</label>
+                        <input type="number" step="any" name="phosphorus" required>
+                    </div>
+
+                    <div>
+                        <label>Potassium (K)</label>
+                        <input type="number" step="any" name="potassium" required>
+                    </div>
+
+                    <div>
+                        <label>Temperature (°C)</label>
+                        <input type="number" step="any" name="temperature" required>
+                    </div>
+
+                    <div>
+                        <label>Humidity (%)</label>
+                        <input type="number" step="any" name="humidity" required>
+                    </div>
+
+                    <div>
+                        <label>pH Value</label>
+                        <input type="number" step="any" name="ph" required>
+                    </div>
+
+                    <div>
+                        <label>Rainfall (mm)</label>
+                        <input type="number" step="any" name="rainfall" required>
+                    </div>
+                </div>
+
+                <button type="submit">Recommend Crop</button>
+            </form>
+
+            <div class="example">
+                <h3>Example Input</h3>
+                <p>N: 90, P: 42, K: 43, Temperature: 20.8, Humidity: 82, pH: 6.5, Rainfall: 202</p>
+            </div>
+        </section>
+    </main>
+</body>
+</html>
